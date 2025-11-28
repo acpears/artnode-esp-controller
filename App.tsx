@@ -23,8 +23,8 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import Group from './src/components/Group';
-import { GroupType, ParamType, PatternType } from './src/Types';
-import { FetchGroupsResponseType, fetchGroupsApi, fetchPatternsApi } from './src/utils/apis';
+import { GroupType, ParamTypeEnum, ParamType, PatternType } from './src/Types';
+import { fetchGroupsApi, fetchPatternsApi } from './src/utils/apis';
 import { mapGroupsResponseTypeToGroupTypes, mapPatternsResponseTypeToPatternState } from './src/utils/mappers';
 
 const { width } = Dimensions.get('window');
@@ -43,9 +43,19 @@ function App() {
 function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
 
+    // Default parrams
+  const defaultParams: ParamType[] = [
+    { id: 0, name: 'Brightness', value: 0, type: ParamTypeEnum.PERCENTAGE, maxValue: 100 },
+    { id: 1, name: 'Speed', value: 0, type: ParamTypeEnum.PERCENTAGE, maxValue: 100 },
+    { id: 2, name: 'Hue', value: 0, type: ParamTypeEnum.DEGREES, maxValue: 360 },
+    { id: 3, name: 'Saturation', value: 0, type: ParamTypeEnum.PERCENTAGE, maxValue: 100 },
+    { id: 4, name: 'Enable Effect', value: 0, type: ParamTypeEnum.BOOLEAN, maxValue: 1 },
+    { id: 5, name: 'Step Level', value: 0, type: ParamTypeEnum.STEPS, maxValue: 10 }
+  ];
+
   // Default groups
   const defaultGroups: GroupType[] = [
-    { id: 0, name: 'Group 1', brightnessParam: 0, speedParam: 0, params: [{ id: 0, name: 'Parameter 1', value: 0 }] },
+    { id: 0, name: 'Group 1', brightnessParam: 0, speedParam: 0, params: defaultParams },
   ];
 
   // Default patterns options

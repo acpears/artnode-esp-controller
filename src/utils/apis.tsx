@@ -2,12 +2,20 @@ import { GroupType, ParamType } from "../Types";
 
 const API_URL = "http://192.168.10.1";
 
+export interface ParamResponseType {
+    id: number;
+    name: string;
+    value: number;
+    type: number;
+    maxValue: number;
+}
+
 export interface GroupResponseType {
     id: number;
     name: string;
     brightnessParam: number;
     speedParam: number;
-    params: ParamType[];
+    params: ParamResponseType[];
 }
 
 export interface PatternResponseType {

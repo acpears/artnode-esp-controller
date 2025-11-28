@@ -13,6 +13,8 @@ interface GroupProps {
     setGroups: React.Dispatch<React.SetStateAction<GroupType[]>>;
 }
 
+
+
 function Group({ group, patterns, setGroups }: GroupProps) {
     const updateMainControls = (brightnessParam: number, speedParam: number) => {
         setGroups(prevGroups =>
